@@ -7,27 +7,32 @@ const Navbar = ({ theme, toggleTheme, activeSection }) => {
   const [scrolled, setScrolled] = useState(false);
 
   const links = [
-    { name: 'Home',     href: '#home' },
-    { name: 'About',    href: '#about' },
-    { name: 'Skills',   href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Resume',   href: '#resume' },
-    { name: 'Contact',  href: '#contact' },
+    { name: 'Home',      href: '#home' },
+    { name: 'About',     href: '#about' },
+    { name: 'Skills',    href: '#skills' },
+    { name: 'Projects',  href: '#projects' },
+    { name: 'Education', href: '#education' },
+    { name: 'Resume',    href: '#resume' },
+    { name: 'Contact',   href: '#contact' },
   ];
 
-  // Add shadow on scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on Escape key
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
   const handleLinkClick = () => setMenuOpen(false);
 
@@ -36,7 +41,7 @@ const Navbar = ({ theme, toggleTheme, activeSection }) => {
       <div className="container navbar-content">
         {/* Logo */}
         <a href="#home" className="logo" aria-label="Home">
-          Devi.dev
+          <span className="logo-name">Saraswathi</span><span className="logo-dot">.dev</span>
         </a>
 
         {/* Navigation Links */}
@@ -81,6 +86,15 @@ const Navbar = ({ theme, toggleTheme, activeSection }) => {
           </button>
         </div>
       </div>
+
+      {/* Mobile overlay */}
+      {menuOpen && (
+        <div
+          className="nav-overlay"
+          onClick={handleLinkClick}
+          aria-hidden="true"
+        />
+      )}
     </header>
   );
 };

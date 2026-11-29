@@ -1,16 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Mail, Download, Github, Linkedin, Code2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Mail, Download, Github, Linkedin, Code2, ExternalLink } from 'lucide-react';
 import './Hero.css';
 
 // Typewriter hook
 const ROLES = [
-  'Full-Stack Developer',
-  'React.js Enthusiast',
-  'Problem Solver',
+  'Aspiring Full Stack Developer',
+  'Web Development Enthusiast',
   'B.Tech IT Student',
+  'Problem Solver',
 ];
 
-const useTypewriter = (words, speed = 90, pause = 1800) => {
+const useTypewriter = (words, speed = 90, pause = 2000) => {
   const [text, setText] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -47,77 +47,19 @@ const PARTICLES = [
   { top: '85%', left: '20%', dur: '14s', delay: '3s' },
   { top: '40%', left: '92%', dur: '10s', delay: '1.5s' },
   { top: '10%', left: '50%', dur: '12s', delay: '2.5s' },
-  { top: '80%', left: '65%', dur: '9s',  delay: '0.8s' },
 ];
 
 const Hero = () => {
   const typedText = useTypewriter(ROLES);
 
+  // Use the actual resume PDF from public/assets
   const handleDownloadResume = () => {
-    const resumeContent = `================================================================
-                          Saraswathi Devi P
-              B.Tech Information Technology Student
-================================================================
-📧 Email    : devip.it@gmail.com
-📞 Phone    : +91 98765 43210
-📍 Location : Tamil Nadu, India
-🔗 GitHub   : github.com/saraswathidevi17032006-ux
-🔗 LinkedIn : linkedin.com/in/devi-p-it
-
-OBJECTIVE
----------
-Passionate B.Tech Information Technology student seeking an
-entry-level Software Developer role. Skilled in building
-full-stack web applications with React, Node.js, and databases.
-
-EDUCATION
----------
-• B.Tech Information Technology       CGPA: 7.62 / 10.0
-  College of Engineering & Technology (Anna University), 2024–2028
-
-• Higher Secondary Certificate (HSC)   94.5%
-  State Board Higher Secondary School, 2020–2022
-
-• Secondary School Certificate (SSLC)  96.2%
-  State Board High School, 2019–2020
-
-SKILLS
-------
-Frontend  : React.js, HTML5, CSS3, JavaScript (ES6+)
-Backend   : Node.js, Express.js
-Databases : MongoDB, SQL (MySQL/PostgreSQL)
-Tools     : Git, GitHub, VS Code, Postman
-
-PROJECTS
---------
-1. TO-DO List — Task Management Application
-   Tech: React.js, CSS3, JavaScript, Vite
-   Interactive task manager with authentication and progress tracking.
-
-2. CloudDesk — Kanban Task Manager
-   Tech: React.js, SQL, Express.js
-   Team collaboration tool with workflow tracking & drag-drop.
-
-3. ShopSphere — E-Commerce Website
-   Tech: React.js, JavaScript, CSS3
-   Responsive store with cart, filtering, and product search.
-
-CERTIFICATIONS
---------------
-• Meta Frontend Developer – Coursera
-• JavaScript Algorithms – freeCodeCamp
-
-================================================================`;
-
-    const blob = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Devi_P_Resume_BTech_IT.txt';
+    link.href = '/assets/SARASWATHI_DEVI_RESUME.pdf';
+    link.download = 'Saraswathi_Devi_P_Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -126,7 +68,6 @@ CERTIFICATIONS
       <div className="hero-bg" aria-hidden="true">
         <div className="hero-blob hero-blob-1" />
         <div className="hero-blob hero-blob-2" />
-        <div className="hero-blob hero-blob-3" />
         <div className="particles">
           {PARTICLES.map((p, i) => (
             <div
@@ -147,18 +88,18 @@ CERTIFICATIONS
           </div>
 
           <p className="hero-greeting">Hello, I'm</p>
-          <h4 className="hero-name">Saraswathi Devi P</h4>
+          <h1 className="hero-name">Saraswathi Devi P</h1>
 
           <div className="hero-role-wrap">
-            <span className="hero-role-static">I'm a </span>
+            <span className="hero-role-static">I'm an </span>
             <span className="hero-role-typed">{typedText}</span>
             <span className="hero-cursor" aria-hidden="true" />
           </div>
 
           <p className="hero-intro">
-            A passionate <strong>B.Tech IT student</strong> building clean, responsive
-            web applications using modern technologies like React.js, Node.js, MongoDB,
-            and SQL. I turn ideas into elegant digital experiences.
+            A passionate <strong>B.Tech IT student</strong> at CMS College of Engineering,
+            Coimbatore. I enjoy building practical web applications and continuously
+            improving my technical skills in Python, JavaScript, and modern web technologies.
           </p>
 
           <div className="hero-buttons">
@@ -172,6 +113,7 @@ CERTIFICATIONS
               onClick={handleDownloadResume}
               className="btn btn-outline"
               id="hero-download-resume"
+              title="Download Resume PDF"
             >
               <Download size={16} /> Resume
             </button>
@@ -189,7 +131,7 @@ CERTIFICATIONS
               <Github size={20} />
             </a>
             <a
-              href="https://linkedin.com/in/devi-p-it"
+              href="https://www.linkedin.com/in/saraswathi-devi-8115903a0"
               target="_blank"
               rel="noopener noreferrer"
               className="hero-social-btn"
@@ -199,7 +141,7 @@ CERTIFICATIONS
               <Linkedin size={20} />
             </a>
             <a
-              href="mailto:devip.it@gmail.com"
+              href="mailto:saraswathidevip0@gmail.com"
               className="hero-social-btn"
               title="Email"
               aria-label="Send Email"
@@ -207,10 +149,12 @@ CERTIFICATIONS
               <Mail size={20} />
             </a>
             <a
-              href="#skills"
+              href="https://www.codechef.com/users/saraswathidevi"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hero-social-btn"
-              title="Skills"
-              aria-label="View Skills"
+              title="CodeChef"
+              aria-label="CodeChef Profile"
             >
               <Code2 size={20} />
             </a>
@@ -226,21 +170,25 @@ CERTIFICATIONS
             </div>
             <img
               src="/assets/profile.jpeg"
-              alt="Devi P — B.Tech IT Student"
+              alt="Saraswathi Devi P — B.Tech IT Student"
               className="hero-avatar"
               onError={(e) => {
-                e.target.src =
-                  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80';
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'flex';
               }}
             />
+            {/* Fallback avatar */}
+            <div className="hero-avatar-fallback" aria-hidden="true">
+              SD
+            </div>
 
-            {/* Floating stat pills */}
-            <div className="hero-stats" aria-label="Quick stats">
-              <div className="hero-stat-pill">
-                <span>7.62</span> CGPA
-              </div>
+            {/* Floating info pills */}
+            <div className="hero-stats" aria-label="Quick highlights">
               <div className="hero-stat-pill">
                 <span>3+</span> Projects
+              </div>
+              <div className="hero-stat-pill">
+                <span>2024</span> Batch
               </div>
             </div>
           </div>

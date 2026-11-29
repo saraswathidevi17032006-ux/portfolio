@@ -1,113 +1,65 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import './Skills.css';
 
-const SKILLS = [
+const SKILL_CATEGORIES = [
   {
-    name: 'HTML5',      icon: '🌐', level: 95,
-    desc: 'Semantic markup, Forms & Layouts',
-    color: '#e34c26', category: 'Frontend',
+    category: 'Programming Languages',
+    icon: '💻',
+    skills: [
+      { name: 'Python', icon: '🐍', desc: 'General-purpose programming' },
+      { name: 'C',      icon: '⚙️', desc: 'Systems & procedural programming' },
+    ],
   },
   {
-    name: 'CSS3',       icon: '🎨', level: 90,
-    desc: 'Flexbox, Grid & Responsive Design',
-    color: '#2965f1', category: 'Frontend',
+    category: 'Web Technologies',
+    icon: '🌐',
+    skills: [
+      { name: 'HTML',       icon: '📄', desc: 'Semantic markup & structure' },
+      { name: 'CSS',        icon: '🎨', desc: 'Styling, layouts & responsive design' },
+      { name: 'JavaScript', icon: '⚡', desc: 'Dynamic & interactive web pages' },
+    ],
   },
   {
-    name: 'JavaScript', icon: '⚡', level: 88,
-    desc: 'ES6+, Async/Await & DOM Manipulation',
-    color: '#f7df1e', category: 'Frontend',
+    category: 'Databases',
+    icon: '🗄️',
+    skills: [
+      { name: 'SQL',     icon: '🗃️', desc: 'Relational databases & queries' },
+      { name: 'MongoDB', icon: '🍃', desc: 'NoSQL document database' },
+    ],
   },
   {
-    name: 'React.js',   icon: '⚛️', level: 85,
-    desc: 'Components, Hooks & State Management',
-    color: '#61dbfb', category: 'Frontend',
-  },
-  {
-    name: 'Node.js',    icon: '🟢', level: 80,
-    desc: 'Express APIs & Server-side Logic',
-    color: '#68a063', category: 'Backend',
-  },
-  {
-    name: 'MongoDB',    icon: '🍃', level: 78,
-    desc: 'NoSQL Schemas, CRUD & Aggregation',
-    color: '#4db33d', category: 'Backend',
-  },
-  {
-    name: 'SQL',        icon: '🗄️', level: 82,
-    desc: 'Complex Queries, Joins & Optimization',
-    color: '#f29111', category: 'Backend',
-  },
-  {
-    name: 'Git',        icon: '🔀', level: 88,
-    desc: 'Version Control & Branch Management',
-    color: '#f34f29', category: 'Tools',
-  },
-  {
-    name: 'GitHub',     icon: '🐙', level: 90,
-    desc: 'Repositories, PRs & Open Source',
-    color: '#6c63ff', category: 'Tools',
+    category: 'Tools & Platforms',
+    icon: '🛠️',
+    skills: [
+      { name: 'Git',    icon: '🔀', desc: 'Version control & branching' },
+      { name: 'GitHub', icon: '🐙', desc: 'Repository hosting & collaboration' },
+      { name: 'VS Code',icon: '💎', desc: 'Code editor & development environment' },
+    ],
   },
 ];
 
-const CATEGORIES = ['All', 'Frontend', 'Backend', 'Tools'];
-
-const SkillCard = ({ skill, visible }) => {
-  return (
-    <div className="glass-card skill-card reveal">
-      <div className="skill-top">
-        <div
-          className="skill-icon-badge"
-          style={{ background: `${skill.color}20`, border: `1px solid ${skill.color}40` }}
-        >
-          {skill.icon}
-        </div>
-        <div className="skill-info">
-          <div className="skill-name">{skill.name}</div>
-          <div className="skill-desc">{skill.desc}</div>
-        </div>
-        <div className="skill-pct">{skill.level}%</div>
-      </div>
-
-      <div className="skill-progress-wrap">
-        <div className="progress-track">
-          <div
-            className={`progress-fill ${visible ? 'animated' : ''}`}
-            style={{ '--target-width': `${skill.level}%` }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [barsVisible, setBarsVisible] = useState(false);
   const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(false);
 
-  // Intersection Observer for progress bars
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setBarsVisible(true); },
-      { threshold: 0.2 }
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
-  // Scroll reveal
+  // Scroll reveal for all .reveal elements
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
       { threshold: 0.1 }
     );
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
     return () => observer.disconnect();
-  }, [activeCategory]);
-
-  const filtered = activeCategory === 'All'
-    ? SKILLS
-    : SKILLS.filter(s => s.category === activeCategory);
+  }, []);
 
   return (
     <section id="skills" className="section skills-section" ref={sectionRef}>
@@ -118,27 +70,40 @@ const Skills = () => {
           <h2 className="section-title">
             Skills & <span className="gradient-text">Technologies</span>
           </h2>
+          <p className="section-subtitle">
+            Technologies I work with to build practical web applications
+          </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="skills-filter reveal delay-100">
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat}
-              className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
-              id={`skills-filter-${cat.toLowerCase()}`}
-            >
-              {cat}
-            </button>
+        {/* Categories */}
+        <div className={`skills-categories ${visible ? 'visible' : ''}`}>
+          {SKILL_CATEGORIES.map((cat, ci) => (
+            <div key={ci} className={`skill-category reveal delay-${(ci + 1) * 100}`}>
+              <div className="skill-category-header">
+                <span className="skill-category-icon">{cat.icon}</span>
+                <h3 className="skill-category-name">{cat.category}</h3>
+              </div>
+              <div className="skill-cards-row">
+                {cat.skills.map((skill, si) => (
+                  <div key={si} className="glass-card skill-card">
+                    <div className="skill-card-icon">{skill.icon}</div>
+                    <div className="skill-card-name">{skill.name}</div>
+                    <div className="skill-card-desc">{skill.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Skills Grid */}
-        <div className="skills-grid">
-          {filtered.map((skill, i) => (
-            <SkillCard key={skill.name} skill={skill} visible={barsVisible} />
-          ))}
+        {/* Also familiar with – project stack */}
+        <div className="skills-also reveal delay-400">
+          <p className="skills-also-label">Also used in projects:</p>
+          <div className="skills-also-tags">
+            {['React.js', 'Node.js', 'Express.js'].map((t, i) => (
+              <span key={i} className="also-tag">{t}</span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

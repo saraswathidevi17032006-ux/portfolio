@@ -1,0 +1,175 @@
+/* ── EDUCATION SECTION ──────────────────────────────────────────────────── */
+.education-section {
+  background: var(--bg);
+}
+
+/* Timeline wrapper */
+.edu-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Each timeline row */
+.edu-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* Left column: dot + vertical line */
+.edu-line-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.edu-dot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.edu-item:hover .edu-dot {
+  transform: scale(1.1);
+}
+
+.edu-line {
+  width: 2px;
+  flex: 1;
+  min-height: 2.5rem;
+  background: var(--timeline-line);
+  margin: 0.4rem 0;
+}
+
+/* Card */
+.edu-card {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.edu-card.current {
+  border-color: rgba(124, 92, 252, 0.4);
+}
+
+.edu-card.current:hover {
+  box-shadow: 0 0 0 1px rgba(124, 92, 252, 0.3), var(--shadow-lg);
+}
+
+/* "Currently Pursuing" badge */
+.edu-current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(124, 92, 252, 0.12);
+  border: 1px solid rgba(124, 92, 252, 0.3);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+.edu-current-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.edu-card-header {
+  margin-bottom: 1rem;
+}
+
+.edu-degree {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+
+.edu-school {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.15rem;
+}
+
+.edu-board {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.edu-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.edu-year {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.edu-year::before {
+  content: '📅';
+  font-size: 0.85rem;
+}
+
+.edu-score {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.edu-score::before {
+  content: '🎯';
+  font-size: 0.85rem;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .edu-item {
+    grid-template-columns: 44px 1fr;
+    gap: 1rem;
+  }
+
+  .edu-dot {
+    width: 42px;
+    height: 42px;
+  }
+
+  .edu-card {
+    padding: 1.25rem;
+  }
+
+  .edu-degree {
+    font-size: 1rem;
+  }
+}

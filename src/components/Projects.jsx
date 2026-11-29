@@ -1,57 +1,74 @@
 import React, { useEffect } from 'react';
-import { ExternalLink, Github, Star } from 'lucide-react';
+import { ExternalLink, Github, Wrench, CheckSquare, Utensils } from 'lucide-react';
 import './Projects.css';
 
 const PROJECTS = [
   {
     id: 1,
-    title: 'TO-DO List',
+    title: 'Smart Fix',
+    subtitle: 'Maintenance Management System',
+    icon: <Wrench size={28} />,
+    image: '/assets/smartfix.png',
     description:
-      'A sleek, responsive task management application featuring user authentication, real-time progress tracking, priority management, and persistent storage.',
-    image: '/assets/todo-list.png',
-    fallback:
-      'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80',
-    tech: ['React.js', 'CSS3', 'JavaScript', 'Vite'],
-    github: 'https://github.com/saraswathidevi17032006-ux/Todo_list.git',
-    demo: 'https://todo-list-brown-kappa-uowj58lyff.vercel.app/',
+      'A web application to report and manage maintenance issues. Features user registration, login, and a dashboard for tracking and resolving maintenance requests. Data is stored and managed using MongoDB.',
+    highlights: [
+      'User registration & login system',
+      'Issue reporting & tracking dashboard',
+      'MongoDB database integration',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/saraswathidevi17032006-ux',
+    demo: 'https://smat-fix.vercel.app/',
     featured: true,
+    color: '#7c5cfc',
   },
   {
     id: 2,
-    title: 'CloudDesk — Kanban Task Manager',
+    title: 'To-Do List Website',
+    subtitle: 'Task Management Application',
+    icon: <CheckSquare size={28} />,
+    image: '/assets/todo-list.png',
     description:
-      'Team collaboration tool with Kanban-style boards, drag-and-drop task management, user authentication, and real-time workflow tracking.',
-    image: '/assets/clouddesk.png',
-    fallback:
-      'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=800&q=80',
-    tech: ['React.js', 'SQL', 'Express.js', 'CSS3'],
-    github: 'https://github.com/saraswathidevi17032006-ux',
-    demo: 'https://example.com',
+      'A website to manage and organize daily tasks efficiently. Users can add new tasks, view existing ones, update task details, and delete completed tasks — a complete CRUD task manager.',
+    highlights: [
+      'Add, view, update & delete tasks',
+      'Clean and intuitive interface',
+      'Persistent task management',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/saraswathidevi17032006-ux/Todo_list.git',
+    demo: 'https://todo-list-brown-kappa-uowj58lyff.vercel.app/',
     featured: false,
+    color: '#a78bfa',
   },
   {
     id: 3,
-    title: 'ShopSphere — E-Commerce Website',
+    title: 'Food Delivery Website',
+    subtitle: 'Restaurant & Food Ordering UI',
+    icon: <Utensils size={28} />,
+    image: '/assets/fooddelivery.png',
     description:
-      'Fully responsive online store with product filtering, dynamic shopping cart, wishlist, order management, and smooth checkout experience.',
-    image: '/assets/shopsphere.png',
-    fallback:
-      'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80',
-    tech: ['React.js', 'JavaScript', 'CSS3', 'Context API'],
+      'A food delivery website with an attractive and user-friendly interface. Features well-designed food listing sections, easy category navigation, and a smooth browsing experience for ordering food online.',
+    highlights: [
+      'Attractive food listing UI',
+      'Category navigation & browsing',
+      'Responsive design for all devices',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/saraswathidevi17032006-ux',
-    demo: 'https://example.com',
+    demo: 'https://food-website-zc5y.onrender.com/',
     featured: false,
+    color: '#c4b5fd',
   },
 ];
 
 const Projects = () => {
-  // Scroll reveal
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -64,6 +81,9 @@ const Projects = () => {
           <h2 className="section-title">
             Featured <span className="gradient-text">Projects</span>
           </h2>
+          <p className="section-subtitle">
+            Practical applications I've built to solve real-world problems
+          </p>
         </div>
 
         {/* Grid */}
@@ -73,63 +93,80 @@ const Projects = () => {
               key={project.id}
               className={`glass-card project-card reveal delay-${(i + 1) * 100}`}
               aria-label={project.title}
+              style={{ '--card-accent': project.color }}
             >
-              {/* Image */}
+              {/* Project Screenshot */}
               <div className="project-img-wrap">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} screenshot`}
                   className="project-img"
-                  onError={(e) => { e.target.src = project.fallback; }}
-                  loading="lazy"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.nextSibling.style.display = 'flex';
+                  }}
                 />
-
-                {/* Number badge */}
-                <div className="project-num" aria-hidden="true">
-                  {String(project.id).padStart(2, '0')}
+                {/* Fallback icon if image not found */}
+                <div
+                  className="project-img-fallback"
+                  style={{ display: 'none', background: `${project.color}18` }}
+                >
+                  <span style={{ color: project.color, fontSize: '3rem' }}>{project.icon}</span>
                 </div>
-
-                {project.featured && (
-                  <div className="project-featured">
-                    <Star size={10} style={{ display: 'inline', marginRight: 3 }} />
-                    Featured
-                  </div>
-                )}
-
-                {/* Hover overlay */}
-                <div className="project-overlay" aria-hidden="true">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="overlay-link"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <Github size={15} /> Code
-                  </a>
+                {/* Demo overlay on hover */}
+                <div className="project-img-overlay">
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="overlay-link"
-                    aria-label={`Live demo of ${project.title}`}
+                    className="overlay-demo-btn"
+                    aria-label={`Open live demo of ${project.title}`}
                   >
-                    <ExternalLink size={15} /> Live Demo
+                    <ExternalLink size={18} /> Live Preview
                   </a>
                 </div>
+              </div>
+
+              {/* Card Header */}
+              <div className="project-header">
+                <div
+                  className="project-icon-wrap"
+                  style={{ background: `${project.color}18`, border: `1px solid ${project.color}30` }}
+                >
+                  <span style={{ color: project.color }}>{project.icon}</span>
+                </div>
+                <div className="project-num-badge">
+                  {String(project.id).padStart(2, '0')}
+                </div>
+                {project.featured && (
+                  <div className="project-featured-tag">Featured</div>
+                )}
               </div>
 
               {/* Body */}
               <div className="project-body">
                 <h3 className="project-title">{project.title}</h3>
+                <p className="project-subtitle-text">{project.subtitle}</p>
                 <p className="project-desc">{project.description}</p>
 
+                {/* Highlights */}
+                <ul className="project-highlights">
+                  {project.highlights.map((h, hi) => (
+                    <li key={hi} className="project-highlight-item">
+                      <span className="highlight-dot" style={{ background: project.color }} />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech Pills */}
                 <div className="tech-pills">
                   {project.tech.map((t, idx) => (
                     <span key={idx} className="tech-pill">{t}</span>
                   ))}
                 </div>
 
+                {/* Actions */}
                 <div className="project-actions">
                   <a
                     href={project.github}
@@ -137,8 +174,9 @@ const Projects = () => {
                     rel="noopener noreferrer"
                     className="btn btn-outline btn-sm"
                     id={`project-${project.id}-github`}
+                    aria-label={`View ${project.title} on GitHub`}
                   >
-                    <Github size={14} /> Code
+                    <Github size={14} /> GitHub
                   </a>
                   <a
                     href={project.demo}
@@ -146,6 +184,7 @@ const Projects = () => {
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
                     id={`project-${project.id}-demo`}
+                    aria-label={`Live demo of ${project.title}`}
                   >
                     <ExternalLink size={14} /> Live Demo
                   </a>

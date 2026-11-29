@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Download, FileText, Award, GraduationCap, CheckCircle, Code } from 'lucide-react';
+import { Download, FileText, GraduationCap, Code, Phone, MapPin } from 'lucide-react';
 import './Resume.css';
 
 const Resume = () => {
@@ -16,91 +16,24 @@ const Resume = () => {
     {
       icon: <GraduationCap size={18} />,
       title: 'Education',
-      value: 'B.Tech IT — CGPA 7.62',
+      value: 'B.Tech IT — 2024–2028',
     },
     {
-      icon: <Award size={18} />,
-      title: 'Certifications',
-      value: 'Meta Frontend (Coursera)',
+      icon: <MapPin size={18} />,
+      title: 'Location',
+      value: 'Coimbatore, Tamil Nadu',
     },
     {
       icon: <Code size={18} />,
       title: 'Projects',
-      value: '3+ Full-Stack Apps',
+      value: '3+ Web Applications',
     },
     {
-      icon: <CheckCircle size={18} />,
-      title: 'Problem Solving',
-      value: '200+ Coding Problems',
+      icon: <Phone size={18} />,
+      title: 'Phone',
+      value: '+91 81290 47674',
     },
   ];
-
-  const handleDownload = () => {
-    const resumeContent = `================================================================
-                          Saraswathi Devi P
-              B.Tech Information Technology Student
-================================================================
-📧 Email    : devip.it@gmail.com
-📞 Phone    : +91 98765 43210
-📍 Location : Tamil Nadu, India
-🔗 GitHub   : github.com/saraswathidevi17032006-ux
-🔗 LinkedIn : linkedin.com/in/devi-p-it
-
-OBJECTIVE
----------
-Passionate B.Tech Information Technology student seeking an
-entry-level Software Developer role. Skilled in building
-full-stack web applications with React, Node.js, and databases.
-
-EDUCATION
----------
-• B.Tech Information Technology       CGPA: 7.62 / 10.0
-  College of Engineering & Technology (Anna University), 2024–2028
-
-• Higher Secondary Certificate (HSC)   94.5%
-  State Board Higher Secondary School, 2020–2022
-
-• Secondary School Certificate (SSLC)  96.2%
-  State Board High School, 2019–2020
-
-SKILLS
-------
-Frontend  : React.js, HTML5, CSS3, JavaScript (ES6+)
-Backend   : Node.js, Express.js
-Databases : MongoDB, SQL (MySQL/PostgreSQL)
-Tools     : Git, GitHub, VS Code, Postman
-
-PROJECTS
---------
-1. TO-DO List — Task Management Application
-   Tech: React.js, CSS3, JavaScript, Vite
-   Interactive task manager with authentication and progress tracking.
-
-2. CloudDesk — Kanban Task Manager
-   Tech: React.js, SQL, Express.js
-   Team collaboration tool with workflow tracking & drag-drop.
-
-3. ShopSphere — E-Commerce Website
-   Tech: React.js, JavaScript, CSS3
-   Responsive store with cart, filtering, and product search.
-
-CERTIFICATIONS
---------------
-• Meta Frontend Developer Professional Certificate – Coursera
-• JavaScript Algorithms & Data Structures – freeCodeCamp
-
-================================================================`;
-
-    const blob = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Devi_P_Resume_BTech_IT.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <section id="resume" className="section resume-section">
@@ -118,12 +51,12 @@ CERTIFICATIONS
             <FileText size={32} />
           </div>
 
-          <h3 className="resume-heading">Devi P</h3>
+          <h3 className="resume-heading">Saraswathi Devi P</h3>
           <p className="resume-subtitle">
-            B.Tech Information Technology Student · Full-Stack Web Developer
+            Aspiring Full Stack Web Developer · B.Tech Information Technology Student
           </p>
 
-          {/* Highlights */}
+          {/* Quick Info */}
           <div className="resume-highlights">
             {highlights.map((h, i) => (
               <div key={i} className={`highlight-box reveal delay-${(i + 1) * 100}`}>
@@ -134,18 +67,39 @@ CERTIFICATIONS
             ))}
           </div>
 
-          {/* Download Button */}
-          <button
-            onClick={handleDownload}
+          {/* Career Objective — taken directly from real resume PDF */}
+          <div className="resume-objective">
+            <h4 className="resume-obj-title">Career Objective</h4>
+            <p className="resume-summary">
+              To build a successful career in the IT industry by utilizing my technical knowledge, programming
+              skills, and passion for technology. Seeking an opportunity to apply my skills in real-world
+              projects, gain practical experience, and continuously enhance my abilities in software development.
+              Aspiring to become a skilled IT professional by learning emerging technologies, embracing new
+              challenges, and contributing to organizational growth.
+            </p>
+          </div>
+
+          {/* Skills row */}
+          <div className="resume-skills-row">
+            {['Python', 'C', 'HTML', 'CSS', 'JavaScript', 'SQL', 'MongoDB',
+              'Git', 'GitHub', 'VS Code', 'React.js', 'Node.js', 'Express.js'].map((s, i) => (
+              <span key={i} className="resume-skill-tag">{s}</span>
+            ))}
+          </div>
+
+          {/* Download Button — links to actual PDF */}
+          <a
+            href="/assets/SARASWATHI_DEVI_RESUME.pdf"
+            download="Saraswathi_Devi_P_Resume.pdf"
             className="btn btn-primary resume-download-btn"
             id="resume-download-btn"
           >
             <Download size={18} />
-            Download Resume
-          </button>
+            Download Resume PDF
+          </a>
 
           <p className="resume-note">
-            📄 Downloads as a formatted .txt file · Updated 2026
+            📄 Downloads your actual resume PDF · saraswathidevip0@gmail.com
           </p>
         </div>
       </div>
@@ -154,3 +108,4 @@ CERTIFICATIONS
 };
 
 export default Resume;
+
