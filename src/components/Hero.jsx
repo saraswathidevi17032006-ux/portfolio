@@ -1,206 +1,186 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Mail, Download, Github, Linkedin, Code2, ExternalLink } from 'lucide-react';
+import { ArrowRight, Mail, Download, Github, Linkedin, Code2, MapPin } from 'lucide-react';
 import './Hero.css';
 
-// Typewriter hook
 const ROLES = [
-  'Aspiring Full Stack Developer',
-  'Web Development Enthusiast',
-  'B.Tech IT Student',
-  'Problem Solver',
+  'Full Stack Developer',
+  'Web Developer',
+  'B.Tech Information Technology Student',
 ];
 
-const useTypewriter = (words, speed = 90, pause = 2000) => {
-  const [text, setText] = useState('');
+/**
+ * Smooth typewriter hook that cycles through a list of roles cleanly.
+ */
+const useTypewriter = (words, typeSpeed = 65, deleteSpeed = 38, pauseMs = 1800) => {
+  const [text, setText] = useState(words[0]);
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
 
   useEffect(() => {
     const current = words[wordIndex % words.length];
-    const timeout = isDeleting ? speed / 2 : speed;
 
+    if (isPaused) {
+      const pauseTimer = setTimeout(() => {
+        setIsPaused(false);
+        setIsDeleting(true);
+      }, pauseMs);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    const delay = isDeleting ? deleteSpeed : typeSpeed;
     const timer = setTimeout(() => {
-      setText(prev =>
-        isDeleting ? current.substring(0, prev.length - 1) : current.substring(0, prev.length + 1)
-      );
-
-      if (!isDeleting && text === current) {
-        setTimeout(() => setIsDeleting(true), pause);
-      } else if (isDeleting && text === '') {
-        setIsDeleting(false);
-        setWordIndex(i => (i + 1) % words.length);
+      if (isDeleting) {
+        const next = current.slice(0, Math.max(0, text.length - 1));
+        setText(next);
+        if (next.length === 0) {
+          setIsDeleting(false);
+          setWordIndex((prev) => (prev + 1) % words.length);
+        }
+      } else {
+        const next = current.slice(0, text.length + 1);
+        setText(next);
+        if (next === current) {
+          setIsPaused(true);
+        }
       }
-    }, timeout);
+    }, delay);
 
     return () => clearTimeout(timer);
-  }, [text, isDeleting, wordIndex, words, speed, pause]);
+  }, [text, isDeleting, isPaused, wordIndex, words, typeSpeed, deleteSpeed, pauseMs]);
 
   return text;
 };
 
-// Floating particle positions
-const PARTICLES = [
-  { top: '15%', left: '8%',  dur: '9s',  delay: '0s' },
-  { top: '25%', left: '85%', dur: '13s', delay: '1s' },
-  { top: '70%', left: '5%',  dur: '11s', delay: '2s' },
-  { top: '60%', left: '90%', dur: '8s',  delay: '0.5s' },
-  { top: '85%', left: '20%', dur: '14s', delay: '3s' },
-  { top: '40%', left: '92%', dur: '10s', delay: '1.5s' },
-  { top: '10%', left: '50%', dur: '12s', delay: '2.5s' },
-];
-
 const Hero = () => {
-  const typedText = useTypewriter(ROLES);
-
-  // Use the actual resume PDF from public/assets
-  const handleDownloadResume = () => {
-    const link = document.createElement('a');
-    link.href = '/assets/SARASWATHI_DEVI_RESUME.pdf';
-    link.download = 'Saraswathi_Devi_P_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const typedRole = useTypewriter(ROLES);
 
   return (
     <section id="home" className="hero">
-      {/* Animated Background */}
+      {/* Subtle Dark Navy Background & Precision Grid */}
       <div className="hero-bg" aria-hidden="true">
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="particles">
-          {PARTICLES.map((p, i) => (
-            <div
-              key={i}
-              className="particle"
-              style={{ top: p.top, left: p.left, '--dur': p.dur, '--delay': p.delay }}
-            />
-          ))}
-        </div>
+        <div className="hero-grid-pattern" />
+        <div className="hero-glow-orb hero-glow-orb-1" />
+        <div className="hero-glow-orb hero-glow-orb-2" />
       </div>
 
       <div className="container hero-content">
-        {/* ── LEFT: Text ──────────────────────────────────────────────── */}
+        {/* ── LEFT: Introduction, Role & Actions ─────────────────────────── */}
         <div className="hero-text-side">
           <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            Available for Opportunities
+            <span className="hero-badge-dot" aria-hidden="true" />
+            <span>Open to Internships &amp; Opportunities</span>
           </div>
 
-          <p className="hero-greeting">Hello, I'm</p>
-          <h1 className="hero-name">Saraswathi Devi P</h1>
+          <p className="hero-greeting">Hello, I&apos;m</p>
+          <h1 className="hero-name">
+            Saraswathi <span className="hero-name-accent">Devi&nbsp;P</span>
+          </h1>
 
-          <div className="hero-role-wrap">
-            <span className="hero-role-static">I'm an </span>
-            <span className="hero-role-typed">{typedText}</span>
+          <div className="hero-role-wrap" aria-live="polite">
+            <span className="hero-role-indicator" aria-hidden="true" />
+            <span className="hero-role-typed">{typedRole}</span>
             <span className="hero-cursor" aria-hidden="true" />
           </div>
 
           <p className="hero-intro">
-            A passionate <strong>B.Tech IT student</strong> at CMS College of Engineering,
-            Coimbatore. I enjoy building practical web applications and continuously
-            improving my technical skills in Python, JavaScript, and modern web technologies.
+            Hi, I&apos;m Devi, a B.Tech Information Technology student passionate about web
+            development and software engineering. I enjoy building practical web applications
+            and exploring modern technologies to create useful digital solutions.
           </p>
 
           <div className="hero-buttons">
-            <a href="#projects" className="btn btn-primary" id="hero-view-projects">
-              View Projects <ArrowRight size={16} />
+            <a href="#projects" className="btn hero-btn-primary" id="hero-view-projects">
+              View My Projects <ArrowRight size={16} />
             </a>
-            <a href="#contact" className="btn btn-outline" id="hero-contact">
+            <a href="#contact" className="btn hero-btn-secondary" id="hero-contact">
               <Mail size={16} /> Contact Me
             </a>
-            <button
-              onClick={handleDownloadResume}
-              className="btn btn-outline"
+            <a
+              href="/assets/SARASWATHI_DEVI_RESUME.pdf"
+              download="Saraswathi_Devi_P_Resume.pdf"
+              className="btn hero-btn-ghost"
               id="hero-download-resume"
               title="Download Resume PDF"
             >
-              <Download size={16} /> Resume
-            </button>
+              <Download size={16} /> Download Resume
+            </a>
           </div>
 
-          <div className="hero-socials">
-            <a
-              href="https://github.com/saraswathidevi17032006-ux"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-btn"
-              title="GitHub"
-              aria-label="GitHub Profile"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/saraswathi-devi-8115903a0"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-btn"
-              title="LinkedIn"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="mailto:saraswathidevip0@gmail.com"
-              className="hero-social-btn"
-              title="Email"
-              aria-label="Send Email"
-            >
-              <Mail size={20} />
-            </a>
-            <a
-              href="https://www.codechef.com/users/saraswathidevi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-btn"
-              title="CodeChef"
-              aria-label="CodeChef Profile"
-            >
-              <Code2 size={20} />
-            </a>
+          <div className="hero-connect-row">
+            <span className="hero-connect-label">Connect</span>
+            <div className="hero-socials">
+              <a
+                href="https://github.com/saraswathidevi17032006-ux"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn"
+                title="GitHub"
+                aria-label="GitHub Profile"
+              >
+                <Github size={18} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/saraswathi-devi-8115903a0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn"
+                title="LinkedIn"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin size={18} />
+              </a>
+              <a
+                href="https://www.codechef.com/users/saraswathidevi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn"
+                title="CodeChef"
+                aria-label="CodeChef Profile"
+              >
+                <Code2 size={18} />
+              </a>
+              <a
+                href="mailto:saraswathidevip0@gmail.com"
+                className="hero-social-btn"
+                title="Email"
+                aria-label="Send Email"
+              >
+                <Mail size={18} />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* ── RIGHT: Image ─────────────────────────────────────────────── */}
+        {/* ── RIGHT: Profile Photo Frame ─────────────────────────────────── */}
         <div className="hero-image-side">
-          <div className="hero-image-wrapper">
-            <div className="hero-glow" aria-hidden="true" />
-            <div className="hero-ring" aria-hidden="true">
-              <div className="hero-ring-inner" />
-            </div>
-            <img
-              src="/assets/profile.jpeg"
-              alt="Saraswathi Devi P — B.Tech IT Student"
-              className="hero-avatar"
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.nextSibling.style.display = 'flex';
-              }}
-            />
-            {/* Fallback avatar */}
-            <div className="hero-avatar-fallback" aria-hidden="true">
-              SD
+          <div className="hero-profile-card">
+            <div className="hero-photo-stage">
+              <div className="hero-photo-ambient" aria-hidden="true" />
+              <div className="hero-photo-outer-ring" aria-hidden="true" />
+
+              <div className="hero-photo-frame">
+                <img
+                  src="/assets/profile.jpeg"
+                  alt="Saraswathi Devi P — Full Stack Web Developer"
+                  className="hero-avatar"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.nextSibling.style.display = 'flex';
+                  }}
+                />
+                <div className="hero-avatar-fallback" aria-hidden="true">
+                  SD
+                </div>
+              </div>
             </div>
 
-            {/* Floating info pills */}
-            <div className="hero-stats" aria-label="Quick highlights">
-              <div className="hero-stat-pill">
-                <span>3+</span> Projects
-              </div>
-              <div className="hero-stat-pill">
-                <span>2024</span> Batch
-              </div>
+            <div className="hero-location-pill">
+              <MapPin size={14} className="hero-location-icon" aria-hidden="true" />
+              <span>Coimbatore, India · B.Tech IT</span>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Scroll hint */}
-      <div className="hero-scroll-hint" aria-hidden="true">
-        <div className="scroll-mouse">
-          <div className="scroll-wheel" />
-        </div>
-        <span>SCROLL</span>
       </div>
     </section>
   );
